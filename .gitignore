@@ -19,3 +19,17 @@ tools/win-sdk/*
 **/.DS_Store
 tools/borpak/source/borpak
 build/
+
+# Local cross-compile build outputs
+/build-*/
+/.build-*/
+
+# Vendored/prebuilt binaries in the source copy (available from upstream)
+/openbor-v7533-gif-compat-source/**/*.exe
+/openbor-v7533-gif-compat-source/**/*.dll
+/openbor-v7533-gif-compat-source/**/*.a
+/openbor-v7533-gif-compat-source/**/*.so
+/openbor-v7533-gif-compat-source/**/*.7z
+/openbor-v7533-gif-compat-source/**/*.pak
+/openbor-v7533-gif-compat-source/**/*.elf
+/openbor-v7533-gif-compat-source/**/*.o
