@@ -557,6 +557,39 @@ void control_setkey(s_playercontrols * pcontrols, unsigned int flag, int key)
 	pcontrols->keyflags = pcontrols->newkeyflags = 0;
 }
 
+void control_apply_gamestation_go_mapping(s_playercontrols *pcontrols)
+{
+    char guid[33] = {""};
+    int hat0;
+
+    if(!pcontrols || joystick[0] == NULL || joysticks[0].NumHats < 1)
+    {
+        return;
+    }
+
+    SDL_JoystickGetGUIDString(SDL_JoystickGetGUID(joystick[0]), guid, sizeof(guid));
+    if(strcmp(guid, "1900e97c010000000100000000010000") != 0)
+    {
+        return;
+    }
+
+    /*
+     * The GameStation Go reports its D-pad as hat 0. Button numbers are the
+     * raw SDL joystick buttons verified for this GUID; Home is b25.
+     */
+    hat0 = 1 + joysticks[0].NumButtons + 2 * joysticks[0].NumAxes;
+    control_setkey(pcontrols, FLAG_MOVEUP,    JOY_LIST_FIRST + hat0);
+    control_setkey(pcontrols, FLAG_MOVERIGHT, JOY_LIST_FIRST + hat0 + 1);
+    control_setkey(pcontrols, FLAG_MOVEDOWN,  JOY_LIST_FIRST + hat0 + 2);
+    control_setkey(pcontrols, FLAG_MOVELEFT,  JOY_LIST_FIRST + hat0 + 3);
+    control_setkey(pcontrols, FLAG_ATTACK,    JOY_LIST_FIRST + 1);
+    control_setkey(pcontrols, FLAG_JUMP,      JOY_LIST_FIRST + 2);
+    control_setkey(pcontrols, FLAG_SPECIAL,   JOY_LIST_FIRST + 3);
+    control_setkey(pcontrols, FLAG_ATTACK2,   JOY_LIST_FIRST + 4);
+    control_setkey(pcontrols, FLAG_START,     JOY_LIST_FIRST + 10);
+    control_setkey(pcontrols, FLAG_ESC,       JOY_LIST_FIRST + 26);
+}
+
 #if ANDROID
 /*
 Android touch logic, the rest of the code is in android/jni/video.c,
@@ -927,4 +960,3 @@ void control_rumble(int port, int ratio, int msec)
     }
     #endif
 }
-

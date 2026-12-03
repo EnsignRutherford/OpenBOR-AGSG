@@ -8,8 +8,8 @@ option(BUILD_LINUX  "Linux" OFF)
 option(BUILD_DARWIN "MacOS" OFF)
 
 # Backends
-set(TARGET_ARCH "" CACHE STRING "Target architecture [AMD64,ARM64,UNIVERSAL]")
-set_property(CACHE TARGET_ARCH PROPERTY STRINGS AMD64 ARM64 UNIVERSAL)
+set(TARGET_ARCH "" CACHE STRING "Target architecture [AMD64,ARM64,ARMV7,UNIVERSAL]")
+set_property(CACHE TARGET_ARCH PROPERTY STRINGS AMD64 ARM64 ARMV7 UNIVERSAL)
 option(USE_SDL     "Enable SDL" ON)
 option(USE_OPENGL  "Enable OpenGL" ON)
 option(USE_LOADGL  "Enable SDL w/OpenGL Support" ON)
@@ -35,9 +35,12 @@ if(NOT TARGET_ARCH)
   set(TARGET_ARCH "${CMAKE_SYSTEM_PROCESSOR}")
 endif()
 
-# Require 64-bit Execution Environment
-if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
-  message(FATAL_ERROR "OpenBOR requires a 64-bit target architecture.")
+# Require a supported execution environment.
+#
+# ARMV7 remains supported for Linux cross-compilation so downstream devices
+# with a 32-bit ARM hard-float userspace can use the SDL software renderer.
+if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8 AND NOT (BUILD_LINUX AND TARGET_ARCH STREQUAL "armv7"))
+  message(FATAL_ERROR "OpenBOR requires a 64-bit target architecture except for Linux ARMV7 builds.")
 endif()
 
 # Reject Unsupported 32-bit X86 Targets

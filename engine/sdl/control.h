@@ -94,6 +94,7 @@ int control_usejoy(int enable);
 int control_getjoyenabled();
 
 void control_setkey(s_playercontrols * pcontrols, unsigned int flag, int key);
+void control_apply_gamestation_go_mapping(s_playercontrols *pcontrols);
 int control_scankey();
 
 void set_default_joystick_keynames(int i);
@@ -127,4 +128,3 @@ int is_touch_area(float x, float y);
 
 
 #endif
-

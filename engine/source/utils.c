@@ -287,7 +287,11 @@ void *checkAlloc(void *ptr, size_t size, const char *func, const char *file, int
         writeToLogFile("Out of memory!\n");
         writeToLogFile("Allocation of size %i failed in function '%s' at %s:%i.\n", size, func, file, line);
 #if LINUX && !DARWIN && !ANDROID
+#if defined(__GLIBC_PREREQ) && __GLIBC_PREREQ(2, 33)
         writeToLogFile("Memory usage at exit: %u\n", mallinfo2().arena);
+#else
+        writeToLogFile("Memory usage at exit: %u\n", mallinfo().arena);
+#endif
 #else
         writeToLogFile("Memory usage at exit: %u\n", getUsedRam(BYTES));
 #endif

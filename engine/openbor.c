@@ -2803,9 +2803,7 @@ void clearbuttons(int player)
         savedata.keys[0][SDID_SPECIAL]   = CONTROL_DEFAULT1_FIRE6;
         savedata.keys[0][SDID_START]     = CONTROL_DEFAULT1_START;
         savedata.keys[0][SDID_SCREENSHOT] = CONTROL_DEFAULT1_SCREENSHOT;
-        #ifdef SDL
-            //savedata.keys[0][SDID_ESC]       = CONTROL_DEFAULT1_ESC;
-        #endif
+        savedata.keys[0][SDID_ESC]       = CONTROL_DEFAULT1_ESC;
 
         /* *************** SET DEFAULT KEYS *************** */
         // White Dragon: These are default keys: for Android is the touchpad and for Win/Linux etc. is the keyboard
@@ -2821,8 +2819,9 @@ void clearbuttons(int player)
         default_keys[SDID_SPECIAL]   = CONTROL_DEFAULT1_FIRE6;
         default_keys[SDID_START]     = CONTROL_DEFAULT1_START;
         default_keys[SDID_SCREENSHOT] = CONTROL_DEFAULT1_SCREENSHOT;
+        default_keys[SDID_ESC]        = CONTROL_DEFAULT1_ESC;
 
-        control_setkey(&default_control, FLAG_ESC,        CONTROL_ESC);
+        control_setkey(&default_control, FLAG_ESC,        default_keys[SDID_ESC]);
         control_setkey(&default_control, FLAG_MOVEUP,     default_keys[SDID_MOVEUP]);
         control_setkey(&default_control, FLAG_MOVEDOWN,   default_keys[SDID_MOVEDOWN]);
         control_setkey(&default_control, FLAG_MOVELEFT,   default_keys[SDID_MOVELEFT]);
@@ -2851,7 +2850,7 @@ void clearbuttons(int player)
         savedata.keys[1][SDID_START]     = CONTROL_NONE;
         savedata.keys[1][SDID_SCREENSHOT] = CONTROL_NONE;
         #ifdef SDL
-            //savedata.keys[1][SDID_ESC]       = CONTROL_DEFAULT2_ESC;
+            savedata.keys[1][SDID_ESC]       = CONTROL_NONE;
         #endif
     }
     else if (player == 2)
@@ -2869,7 +2868,7 @@ void clearbuttons(int player)
         savedata.keys[2][SDID_START]     = CONTROL_NONE;
         savedata.keys[2][SDID_SCREENSHOT] = CONTROL_NONE;
         #ifdef SDL
-            //savedata.keys[2][SDID_ESC]       = CONTROL_DEFAULT3_ESC;
+            savedata.keys[2][SDID_ESC]       = CONTROL_NONE;
         #endif
     }
     else if (player == 3)
@@ -2887,7 +2886,7 @@ void clearbuttons(int player)
         savedata.keys[3][SDID_START]     = CONTROL_NONE;
         savedata.keys[3][SDID_SCREENSHOT] = CONTROL_NONE;
         #ifdef SDL
-            //savedata.keys[3][SDID_ESC]       = CONTROL_DEFAULT4_ESC;
+            savedata.keys[3][SDID_ESC]       = CONTROL_NONE;
         #endif
     }
 }
@@ -51829,7 +51828,7 @@ void apply_controls()
 
     for(p = 0; p < MAX_PLAYERS; p++)
     {
-        control_setkey(playercontrolpointers[p], FLAG_ESC,        CONTROL_ESC);
+        control_setkey(playercontrolpointers[p], FLAG_ESC,        savedata.keys[p][SDID_ESC]);
         control_setkey(playercontrolpointers[p], FLAG_MOVEUP,     savedata.keys[p][SDID_MOVEUP]);
         control_setkey(playercontrolpointers[p], FLAG_MOVEDOWN,   savedata.keys[p][SDID_MOVEDOWN]);
         control_setkey(playercontrolpointers[p], FLAG_MOVELEFT,   savedata.keys[p][SDID_MOVELEFT]);
@@ -51843,6 +51842,8 @@ void apply_controls()
         control_setkey(playercontrolpointers[p], FLAG_START,      savedata.keys[p][SDID_START]);
         control_setkey(playercontrolpointers[p], FLAG_SCREENSHOT, savedata.keys[p][SDID_SCREENSHOT]);
     }
+
+    control_apply_gamestation_go_mapping(playercontrolpointers[0]);
 }
 
 
